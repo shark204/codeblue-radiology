@@ -58,8 +58,8 @@ export default function PrivacyPolicyPage() {
           <p>
             For privacy inquiries or data questions, contact Dr. Mohamed Elsharkay via the Code Blue Medical Bank
             platform at{" "}
-            <a href="https://codeblue-radiology.vercel.app" className="text-cyan-300 underline">
-              codeblue-radiology.vercel.app
+            <a href="https://radiology.codebluebank.com" className="text-cyan-300 underline">
+              radiology.codebluebank.com
             </a>
             .
           </p>

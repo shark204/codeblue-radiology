@@ -22,9 +22,12 @@ const RadDiagnosticStudio = dynamic(
   { ssr: false }
 );
 
-const MAIN_URL = process.env.NEXT_PUBLIC_MAIN_URL || "https://mrcs-bank.vercel.app";
+import { AuthHeaderButton, useAppAuth } from "@/components/AuthGate";
+
+const MAIN_URL = process.env.NEXT_PUBLIC_MAIN_URL || "https://codebluebank.com";
 
 export default function RadiologyHomePage() {
+  const { requireAuth } = useAppAuth();
   const [mounted, setMounted] = useState(false);
   const [view, setView] = useState<"landing" | "workspace">("landing");
   const [workspaceTab, setWorkspaceTab] = useState<"ai-v2" | "atlas">("ai-v2");
@@ -72,9 +75,11 @@ export default function RadiologyHomePage() {
   };
 
   const launchRadiology = (tab: "ai-v2" | "atlas" = "ai-v2") => {
-    setWorkspaceTab(tab);
-    if (tab === "atlas" && !enabled) toggle();
-    setView("workspace");
+    requireAuth(() => {
+      setWorkspaceTab(tab);
+      if (tab === "atlas" && !enabled) toggle();
+      setView("workspace");
+    });
   };
 
   if (!mounted) {
@@ -150,6 +155,7 @@ export default function RadiologyHomePage() {
           </div>
 
           <div className="flex items-center gap-2 text-xs">
+            <AuthHeaderButton isAr={isAr} isLight={isLight} />
             <a
               href={MAIN_URL}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition ${

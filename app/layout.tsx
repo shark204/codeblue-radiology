@@ -3,15 +3,16 @@ import Script from "next/script";
 import "./globals.css";
 import "./glass-theme.css";
 import SkyBackground from "@/components/SkyBackground";
+import AuthGate from "@/components/AuthGate";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://codeblue-radiology.vercel.app"),
+  metadataBase: new URL("https://radiology.codebluebank.com"),
   title: "Code Blue — Radiology",
   description: "12-Stage AI Diagnostic Engine, Radiology Basics, and Real Clinical Scans & Signs Atlas.",
   openGraph: {
     title: "Code Blue — Radiology",
     description: "12-Stage AI Diagnostic Engine, Radiology Basics, and Real Clinical Scans & Signs Atlas.",
-    url: "https://codeblue-radiology.vercel.app",
+    url: "https://radiology.codebluebank.com",
     siteName: "Code Blue — Radiology",
     type: "website",
     images: [
@@ -69,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         `}</Script>
         <Sky governorate="القاهرة" showSwitcher={false} />
         <div className="cb-glass" style={{ position: "relative", zIndex: 1 }}>
-          {children}
+          <AuthGate>{children}</AuthGate>
         </div>
       </body>
     </html>
